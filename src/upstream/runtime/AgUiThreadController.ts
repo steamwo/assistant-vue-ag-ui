@@ -42,9 +42,9 @@ import {
   reduceAgUiThreadState,
   type AgUiThreadAction,
   type AgUiThreadState,
-} from "./agUiThreadState";
-import type { Logger } from "./logger";
-import { readMcpAppResourceUri, toolContentText } from "./mcp-tool-result";
+} from "./agUiThreadState.js";
+import type { Logger } from "./logger.js";
+import { readMcpAppResourceUri, toolContentText } from "./mcp-tool-result.js";
 import type {
   AgUiCustomMetadata,
   AgUiEvent,
@@ -52,36 +52,36 @@ import type {
   AgUiResumeEntry,
   AgUiResumeTranscript,
   UseAgUiRuntimeOptions,
-} from "./types";
-import { AG_UI_METADATA_NAMESPACE, MCP_APPS_ACTIVITY_TYPE } from "./types";
+} from "./types.js";
+import { AG_UI_METADATA_NAMESPACE, MCP_APPS_ACTIVITY_TYPE } from "./types.js";
 import type { ReadonlyJSONValue } from "assistant-stream/utils";
 import {
   isPlainObject,
   RunAggregator,
   tryParseJSON,
   type RetainedMessageState,
-} from "./adapter/run-aggregator";
+} from "./adapter/run-aggregator.js";
 import {
   agUiWireMessageId,
   fromAgUiSnapshotMessages,
   toAgUiMessages,
   toAgUiTools,
   withAgUiPartMessageMetadata,
-} from "./adapter/conversions";
-import { createAgUiSubscriber } from "./adapter/subscriber";
+} from "./adapter/conversions.js";
+import { createAgUiSubscriber } from "./adapter/subscriber.js";
 import {
   createReplayContentMerger,
   groupReplayToolContent,
   indexReplayToolOwners,
   preserveToolResult,
-} from "./adapter/replay-content";
+} from "./adapter/replay-content.js";
 import {
   buildToolApprovalResume,
   projectAgUiToolApprovals,
   preserveToolApprovalDecision,
   withSettledToolApprovals,
   withToolApprovalDecision,
-} from "./adapter/tool-approval";
+} from "./adapter/tool-approval.js";
 
 // The SDK does not retain initialState.
 const agentInitialStates = new WeakMap<

@@ -1,4 +1,4 @@
-import type { AgUiInterrupt } from "./types";
+import type { AgUiInterrupt } from "./types.js";
 
 /**
  * Where a received `responseSchema` travels when it is not an object. JSON

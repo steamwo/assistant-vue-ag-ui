@@ -3,10 +3,10 @@ import type {
   AgUiInterrupt,
   AgUiRunFinishedOutcome,
   AgUiSubagentFinishedOutcome,
-} from "./types";
-import type { Logger } from "./logger";
-import { parseMcpToolCallResult } from "./mcp-tool-result";
-import { withRawResponseSchema } from "./interrupt-internals";
+} from "./types.js";
+import type { Logger } from "./logger.js";
+import { parseMcpToolCallResult } from "./mcp-tool-result.js";
+import { withRawResponseSchema } from "./interrupt-internals.js";
 import type { ContentPart } from "@ag-ui/client";
 
 export type ParseAgUiEventOptions = {
