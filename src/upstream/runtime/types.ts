@@ -18,9 +18,9 @@ import type {
   Context,
   Message,
 } from "@ag-ui/client";
-import type { Logger } from "./logger";
+import type { Logger } from "./logger.js";
 import type { ReadonlyJSONValue } from "assistant-stream/utils";
-import type { McpToolCallResult } from "./mcp-tool-result";
+import type { McpToolCallResult } from "./mcp-tool-result.js";
 
 export const AG_UI_METADATA_NAMESPACE = "agui";
 export const MCP_APPS_ACTIVITY_TYPE = "mcp-apps";

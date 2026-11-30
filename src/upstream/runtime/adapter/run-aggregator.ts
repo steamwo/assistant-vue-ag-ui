@@ -21,9 +21,9 @@ import {
 } from "@assistant-ui/generative-ui/a2ui";
 import jsonpatch, { type Operation } from "fast-json-patch";
 import { IncrementalJsonObjectParser } from "assistant-stream/utils";
-import { readMcpAppResourceUri, toolContentText } from "../mcp-tool-result";
-import { projectAgUiToolApprovals } from "./tool-approval";
-import { withAgUiPartMessageMetadata } from "./conversions";
+import { readMcpAppResourceUri, toolContentText } from "../mcp-tool-result.js";
+import { projectAgUiToolApprovals } from "./tool-approval.js";
+import { withAgUiPartMessageMetadata } from "./conversions.js";
 import {
   AG_UI_METADATA_NAMESPACE,
   A2UI_SURFACE_ACTIVITY_TYPE,
@@ -33,8 +33,8 @@ import {
   type AgUiInterrupt,
   type AgUiOpaqueReasoning,
   MAX_SUBAGENT_DEPTH,
-} from "../types";
-import type { Logger } from "../logger";
+} from "../types.js";
+import type { Logger } from "../logger.js";
 
 const ROOT_SCOPE = "";
 

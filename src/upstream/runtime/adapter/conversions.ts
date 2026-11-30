@@ -29,20 +29,20 @@ import {
   type AgUiCustomMetadata,
   type AgUiOpaqueReasoning,
   MAX_SUBAGENT_DEPTH,
-} from "../types";
+} from "../types.js";
 import {
   applyA2uiOperations,
   surfaceToPresentToolCall,
   type A2uiState,
   type A2uiSurfaceState,
 } from "@assistant-ui/generative-ui/a2ui";
-import type { AgUiInterrupt } from "../types";
-import { projectAgUiToolApprovals } from "./tool-approval";
+import type { AgUiInterrupt } from "../types.js";
+import { projectAgUiToolApprovals } from "./tool-approval.js";
 import {
   parseMcpToolCallResult,
   readMcpAppResourceUri,
   toolContentText,
-} from "../mcp-tool-result";
+} from "../mcp-tool-result.js";
 
 type AttachmentLike = {
   name?: string | undefined;

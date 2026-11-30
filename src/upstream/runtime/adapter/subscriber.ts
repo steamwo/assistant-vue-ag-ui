@@ -1,8 +1,8 @@
 "use client";
 
-import type { AgUiEvent } from "../types";
-import { parseAgUiEvent } from "../event-parser";
-import type { Logger } from "../logger";
+import type { AgUiEvent } from "../types.js";
+import { parseAgUiEvent } from "../event-parser.js";
+import type { Logger } from "../logger.js";
 
 type Dispatch = (event: AgUiEvent) => void;
 

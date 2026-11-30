@@ -8,7 +8,7 @@ import {
   mapToolCallPartsDeep,
 } from "@assistant-ui/core/internal";
 
-import { preserveToolApprovalDecision } from "./tool-approval";
+import { preserveToolApprovalDecision } from "./tool-approval.js";
 
 type Content = ThreadAssistantMessage["content"];
 type Part = Content[number];

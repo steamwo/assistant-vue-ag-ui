@@ -8,11 +8,11 @@ import type {
   ThreadAssistantMessagePart,
   ToolCallMessagePart,
 } from "@assistant-ui/core";
-import type { AgUiInterrupt, AgUiResumeEntry } from "../types";
+import type { AgUiInterrupt, AgUiResumeEntry } from "../types.js";
 import {
   readRawResponseSchema,
   withoutRawResponseSchema,
-} from "../interrupt-internals";
+} from "../interrupt-internals.js";
 
 type ToolApproval = NonNullable<ToolCallMessagePart["approval"]>;
 
