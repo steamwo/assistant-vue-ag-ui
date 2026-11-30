@@ -1,8 +1,8 @@
 {
   "name": "assistant-ag-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "A small AG-UI runtime adapter for assistant-ui Vue",
+  "description": "Vue AG-UI runtime adapter for assistant-ui with parity to @assistant-ui/react-ag-ui",
   "type": "module",
   "license": "Apache-2.0",
   "exports": {
@@ -17,21 +17,31 @@
   "files": [
     "dist",
     "src",
-    "README.md"
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
-    "prepare": "npm run build",
     "test": "npm run build && node --test test/*.test.mjs"
   },
   "dependencies": {
     "@ag-ui/client": "^1.0.5",
     "@ag-ui/core": "^1.0.5",
-    "@assistant-ui/core": "^0.3.38"
+    "@assistant-ui/core": "^0.3.38",
+    "@assistant-ui/generative-ui": "^0.0.13",
+    "assistant-stream": "^0.3.59",
+    "fast-json-patch": "^3.1.1"
+  },
+  "peerDependencies": {
+    "@assistant-ui/vue": "^0.0.8",
+    "vue": "^3.5.0"
   },
   "devDependencies": {
-    "typescript": "^5.9.0"
+    "@assistant-ui/vue": "^0.0.8",
+    "@types/react": "^19.3.0",
+    "typescript": "^5.9.0",
+    "vue": "^3.5.44"
   },
   "repository": {
     "type": "git",
