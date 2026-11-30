@@ -33,6 +33,7 @@ import type {
   AbstractAgent,
   AgentSubscriber,
   Context,
+  RunAgentInput,
   RunAgentParameters,
   RunAgentResult,
 } from "@ag-ui/client";
@@ -269,6 +270,10 @@ type CoreOptions = {
   getRunContext?: UseAgUiRuntimeOptions["getRunContext"];
   resumeTranscript?: AgUiResumeTranscript | undefined;
   autoCancelPendingToolCalls?: boolean | undefined;
+  /** Optional fork extension; omitted for React-parity behavior. */
+  prepareRunInput?:
+    | ((input: RunAgentInput) => RunAgentInput | Promise<RunAgentInput>)
+    | undefined;
   onError?: (error: Error) => void;
   onCancel?: () => void;
   history?: ThreadHistoryAdapter;
@@ -408,6 +413,7 @@ export class AgUiThreadController {
   private getRunContext: UseAgUiRuntimeOptions["getRunContext"];
   private resumeTranscript: AgUiResumeTranscript;
   private autoCancelPendingToolCalls: boolean | undefined;
+  private prepareRunInput: CoreOptions["prepareRunInput"];
   private onError: ((error: Error) => void) | undefined;
   private onCancel: (() => void) | undefined;
   private readonly listeners = new Set<() => void>();
@@ -503,6 +509,7 @@ export class AgUiThreadController {
     this.getRunContext = options.getRunContext;
     this.resumeTranscript = options.resumeTranscript ?? "full";
     this.autoCancelPendingToolCalls = options.autoCancelPendingToolCalls;
+    this.prepareRunInput = options.prepareRunInput;
     this.onError = options.onError;
     this.onCancel = options.onCancel;
     this.history = options.history;
@@ -564,6 +571,7 @@ export class AgUiThreadController {
     this.getRunContext = options.getRunContext;
     this.resumeTranscript = options.resumeTranscript ?? "full";
     this.autoCancelPendingToolCalls = options.autoCancelPendingToolCalls;
+    this.prepareRunInput = options.prepareRunInput;
     this.onError = options.onError;
     this.onCancel = options.onCancel;
     const previousHistory = this.history;
@@ -3035,12 +3043,15 @@ export class AgUiThreadController {
       } else {
         const runId = generateId();
         aggregator.handle({ type: "RUN_STARTED", runId });
-        const input = this.buildRunInput(
+        const baseInput = this.buildRunInput(
           runId,
           normalizedRunConfig,
           historicalMessages,
           resume,
         );
+        const input = this.prepareRunInput
+          ? await this.prepareRunInput(baseInput)
+          : baseInput;
         const subscriber = createAgUiSubscriber({
           dispatch,
           logger: this.logger,
