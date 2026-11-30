@@ -4,17 +4,30 @@ import {
   RuntimeAdapter,
   runtimeAdapterTransformScopes,
 } from "@assistant-ui/core/store";
+import { useRuntimeAdapters } from "@assistant-ui/core/react";
 import { attachTransformScopes } from "@assistant-ui/store/client";
 import { createAgUiRuntimeController } from "./runtime.js";
 import type { CreateAgUiRuntimeOptions } from "./types.js";
 
 const useAGUIChat = (options: CreateAgUiRuntimeOptions) => {
-  const [controller] = useState(() => createAgUiRuntimeController(options));
+  const runtimeAdapters = useRuntimeAdapters();
+  const resolvedOptions: CreateAgUiRuntimeOptions = {
+    ...options,
+    adapters: {
+      ...options.adapters,
+      history: options.adapters?.history ?? runtimeAdapters?.history,
+      attachments:
+        options.adapters?.attachments ?? runtimeAdapters?.attachments,
+    },
+  };
 
-  // AuiConfig resource entries are mounted for the client lifetime. Keep the
-  // controller stable like the React adapter keeps AgUiThreadController in a
-  // ref, but update its mutable options on each resource render.
-  controller.updateOptions(options);
+  const [controller] = useState(() =>
+    createAgUiRuntimeController(resolvedOptions),
+  );
+
+  // Match the React adapter's runtime-context inheritance: explicit adapters
+  // win, then history/attachments fall back to the surrounding runtime.
+  controller.updateOptions(resolvedOptions);
 
   useEffect(() => {
     void controller.start();
