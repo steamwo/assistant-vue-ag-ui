@@ -18,7 +18,9 @@
     "dist",
     "src",
     "README.md",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "PARITY.md",
+    "UPSTREAM.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
