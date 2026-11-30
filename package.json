@@ -24,7 +24,7 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
     "test": "npm run test:upstream && npm run test:smoke",
-    "test:upstream": "vitest run \"src/upstream/**/*.test.ts\"",
+    "test:upstream": "vitest run",
     "test:smoke": "npm run build && node --test test/*.test.mjs"
   },
   "dependencies": {
