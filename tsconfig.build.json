@@ -6,5 +6,9 @@
     "declarationMap": true,
     "sourceMap": true,
     "outDir": "dist"
-  }
+  },
+  "exclude": [
+    "dist",
+    "src/**/*.test.ts"
+  ]
 }
