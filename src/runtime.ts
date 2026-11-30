@@ -18,7 +18,6 @@ import {
   AssistantRuntimeImpl,
   ExternalStoreRuntimeCore,
 } from "@assistant-ui/core/internal";
-import { RuntimeAdapter } from "@assistant-ui/core/store";
 import { AgUiThreadController } from "./upstream/runtime/AgUiThreadController.js";
 import { makeLogger } from "./upstream/runtime/logger.js";
 import type {
@@ -562,5 +561,3 @@ export const disposeAgUiRuntime = (
   runtimeControllers.get(runtime)?.dispose();
 };
 
-export const AGUIChat = (options: CreateAgUiRuntimeOptions) =>
-  RuntimeAdapter(createAgUiRuntime(options));

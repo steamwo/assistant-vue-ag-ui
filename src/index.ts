@@ -1,5 +1,6 @@
+export { AGUIChat } from "./resource.js";
+
 export {
-  AGUIChat,
   VueAgUiRuntimeController,
   createAgUiRuntime,
   createAgUiRuntimeController,
