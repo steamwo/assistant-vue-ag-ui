@@ -1,8 +1,5 @@
 import { resource, useResource } from "@assistant-ui/tap";
-import {
-  useEffect,
-  useState,
-} from "@assistant-ui/tap/standalone-shim";
+import { useEffect, useState } from "react";
 import {
   RuntimeAdapter,
   runtimeAdapterTransformScopes,
