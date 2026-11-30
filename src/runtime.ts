@@ -9,6 +9,7 @@ import {
   createMessageQueue,
   type AppendMessage,
   type ExternalStoreAdapter,
+  type ExternalStoreThreadListAdapter,
   type MessageQueueController,
   type ThreadMessage,
   type ToolExecutionStatus,
@@ -92,7 +93,7 @@ export class VueAgUiRuntimeController implements AgUiRuntimeController {
     this.externalCore = new ExternalStoreRuntimeCore(this.makeAdapter());
     const baseRuntime = new AssistantRuntimeImpl(
       this.externalCore,
-    ) as AgUiAssistantRuntime;
+    ) as unknown as AgUiAssistantRuntime;
 
     baseRuntime.unstable_getPendingInterrupts = () =>
       this.core.getPendingInterrupts()?.interrupts ?? [];
@@ -301,7 +302,7 @@ export class VueAgUiRuntimeController implements AgUiRuntimeController {
   }
 
   private makeThreadListAdapter():
-    | UseAgUiThreadListAdapter
+    | ExternalStoreThreadListAdapter
     | undefined {
     const adapter = this.options.adapters?.threadList;
     if (!adapter) return undefined;
