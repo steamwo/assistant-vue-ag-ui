@@ -1,5 +1,5 @@
 {
-  "name": "assistant-ag-ui",
+  "name": "assistant-vue-ag-ui",
   "version": "0.2.0",
   "description": "Vue AG-UI runtime adapter for assistant-ui with parity to @assistant-ui/react-ag-ui",
   "type": "module",
