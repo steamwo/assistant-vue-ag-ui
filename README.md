@@ -1,4 +1,4 @@
-# assistant-ag-ui
+# assistant-vue-ag-ui
 
 Vue AG-UI runtime adapter for `assistant-ui`, built to track the runtime behavior of
 `@assistant-ui/react-ag-ui` without using React for rendering.
@@ -63,7 +63,7 @@ For a workspace:
 ```json
 {
   "dependencies": {
-    "assistant-ag-ui": "workspace:*",
+    "assistant-vue-ag-ui": "workspace:*",
     "@assistant-ui/vue": "^0.0.8",
     "vue": "^3.5.0"
   }
@@ -107,7 +107,7 @@ pnpm add -D @types/react
 ```vue
 <script setup lang="ts">
 import { AuiConfig, AuiProvider } from "@assistant-ui/vue";
-import { AGUIChat } from "assistant-ag-ui";
+import { AGUIChat } from "assistant-vue-ag-ui";
 
 const config = AuiConfig({
   threads: AGUIChat({
@@ -138,7 +138,7 @@ Pass any `AbstractAgent`, including a customized `HttpAgent`:
 
 ```ts
 import { HttpAgent } from "@ag-ui/client";
-import { AGUIChat } from "assistant-ag-ui";
+import { AGUIChat } from "assistant-vue-ag-ui";
 
 const agent = new HttpAgent({
   url: "/api/agent",
@@ -226,7 +226,7 @@ import {
   useAgUiInterrupts,
   useAgUiSubmitInterruptResponses,
   useAgUiSteerAway,
-} from "assistant-ag-ui";
+} from "assistant-vue-ag-ui";
 
 const interrupts = useAgUiInterrupts();
 const submit = useAgUiSubmitInterruptResponses();
@@ -253,7 +253,7 @@ subagent runs.
 ## Shared AG-UI state
 
 ```ts
-import { useAgUiState, useAgUiSetState } from "assistant-ag-ui";
+import { useAgUiState, useAgUiSetState } from "assistant-vue-ag-ui";
 
 const state = useAgUiState<{ count: number }>();
 const setState = useAgUiSetState<{ count: number }>();
@@ -271,7 +271,7 @@ as the React adapter.
 ## A2UI actions
 
 ```ts
-import { useAgUiSendA2uiAction } from "assistant-ag-ui";
+import { useAgUiSendA2uiAction } from "assistant-vue-ag-ui";
 
 const sendA2uiAction = useAgUiSendA2uiAction();
 
@@ -293,7 +293,7 @@ The same conversion helpers are exported:
 import {
   fromAgUiMessages,
   toAgUiMessages,
-} from "assistant-ag-ui";
+} from "assistant-vue-ag-ui";
 ```
 
 They cover assistant/user/system/developer records, multimodal content, reasoning,
@@ -306,7 +306,7 @@ For code that does not use `AGUIChat()`, the lower-level controller is available
 ```ts
 import { RuntimeAdapter } from "@assistant-ui/core/store";
 import { AuiConfig } from "@assistant-ui/vue";
-import { createAgUiRuntimeController } from "assistant-ag-ui";
+import { createAgUiRuntimeController } from "assistant-vue-ag-ui";
 
 const agui = createAgUiRuntimeController({
   url: "/api/agent",
